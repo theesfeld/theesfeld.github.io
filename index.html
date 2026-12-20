@@ -1,5 +1,592 @@
 <!DOCTYPE html>
-<html>
-<head><title>theesfeld.net</title></head>
-<body><h1>Hello, world!</h1></body>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Apps built by TJ Theesfeld — scalk and *scratch* (scratchbuf) for iOS &amp; iPadOS. Free forever, zero tracking.">
+  <title>theesfeld</title>
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="preload" href="assets/fonts/IntelOneMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IntelOneMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Intel One Mono";
+      src: url("assets/fonts/IntelOneMono-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Intel One Mono";
+      src: url("assets/fonts/IntelOneMono-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #fafafa;
+      --bg-dark: #101216;
+      --surface-light: #ffffff;
+      --surface-dark: #171a21;
+      --fg-light: #16181d;
+      --fg-dark: #e6eaf2;
+      --muted-light: #525966;
+      --muted-dark: #9aa3b2;
+      --border-light: #dfe3ea;
+      --border-dark: #282e3a;
+      --border-strong-light: #b9c1ce;
+      --border-strong-dark: #3d4658;
+      --accent-light: #1d4ed8;
+      --accent-dark: #7aa2f7;
+      --focus-light: #1d4ed8;
+      --focus-dark: #7aa2f7;
+      --badge-bg-light: #111318;
+      --badge-bg-dark: #090b0e;
+      --badge-fg-light: #ffffff;
+      --badge-fg-dark: #f4f6fa;
+      --badge-border-light: #111318;
+      --badge-border-dark: #384050;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --fg: var(--fg-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --border-strong: var(--border-strong-light);
+      --accent: var(--accent-light);
+      --focus: var(--focus-light);
+      --badge-bg: var(--badge-bg-light);
+      --badge-fg: var(--badge-fg-light);
+      --badge-border: var(--badge-border-light);
+
+      --font-mono: "Intel One Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --fg: var(--fg-dark);
+        --muted: var(--muted-dark);
+        --border: var(--border-dark);
+        --border-strong: var(--border-strong-dark);
+        --accent: var(--accent-dark);
+        --focus: var(--focus-dark);
+        --badge-bg: var(--badge-bg-dark);
+        --badge-fg: var(--badge-fg-dark);
+        --badge-border: var(--badge-border-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --fg: light-dark(var(--fg-light), var(--fg-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --focus: light-dark(var(--focus-light), var(--focus-dark));
+        --badge-bg: light-dark(var(--badge-bg-light), var(--badge-bg-dark));
+        --badge-fg: light-dark(var(--badge-fg-light), var(--badge-fg-dark));
+        --badge-border: light-dark(var(--badge-border-light), var(--badge-border-dark));
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+      accent-color: var(--accent);
+    }
+
+    body {
+      margin: 0;
+      padding: 3rem 1.25rem 4rem;
+      min-height: 100svh;
+    }
+
+    .wrap {
+      max-width: 41rem;
+      margin: 0 auto;
+    }
+
+    :where(a:any-link):focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .gh-profile {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      color: var(--fg);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+
+    .gh-profile:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .gh-profile svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Intro blurb */
+    .blurb {
+      margin: 1.75rem 0 2.25rem;
+      color: var(--muted);
+    }
+
+    .blurb p {
+      margin: 0 0 1rem;
+    }
+
+    .blurb p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* App list */
+    .apps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .app-card {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 1.15rem;
+      align-items: start;
+      padding: 1.25rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .app-icon {
+      display: block;
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .app-icon img {
+      display: block;
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+    }
+
+    .app-body h2 {
+      margin: 0 0 0.3rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .app-sub {
+      font-weight: 400;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .app-desc {
+      margin: 0 0 1rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .app-desc code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      color: var(--fg);
+      background-color: var(--bg);
+      padding: 0.1rem 0.32rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    /* Graphic badges (App Store & GitHub) */
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 44px;
+      padding: 0.42rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--badge-border);
+      background-color: var(--badge-bg);
+      color: var(--badge-fg);
+      text-decoration: none;
+      line-height: 1.15;
+      transition: transform 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+
+    a.badge:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .badge svg {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+    }
+
+    .badge-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .badge-kicker {
+      font-size: 0.7rem;
+      font-weight: 400;
+      opacity: 0.85;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-soon {
+      background-color: var(--bg);
+      color: var(--muted);
+      border: 1px dashed var(--border-strong);
+      cursor: default;
+      user-select: none;
+    }
+
+    .badge-soon .badge-kicker {
+      opacity: 1;
+    }
+
+    .badge-soon svg {
+      opacity: 0.78;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      white-space: nowrap;
+    }
+
+    /* Support / Coffee row */
+    .support {
+      margin-top: 2.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .support-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn-coffee {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      border: 1px solid #9a8100;
+      background-color: #ffdd00;
+      color: #111111;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-coffee:hover {
+      transform: translateY(-1px);
+      filter: brightness(0.97);
+    }
+
+    .btn-coffee svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .btn-sponsor {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-sponsor:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+    }
+
+    .btn-sponsor svg {
+      width: 18px;
+      height: 18px;
+      color: #db61a2;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 2rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 1.15rem;
+    }
+
+    footer span,
+    footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-underline-offset: 3px;
+    }
+
+    footer a:hover {
+      color: var(--fg);
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 2rem 1rem 3rem;
+      }
+
+      .app-card {
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 0.9rem;
+        padding: 1rem;
+      }
+
+      .app-icon,
+      .app-icon img {
+        width: 56px;
+        height: 56px;
+        border-radius: 13px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gh-profile,
+      .badge,
+      .btn-coffee,
+      .btn-sponsor {
+        transition: none;
+      }
+
+      .gh-profile:hover,
+      a.badge:hover,
+      .btn-coffee:hover,
+      .btn-sponsor:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>theesfeld</h1>
+      <a class="gh-profile" href="https://github.com/theesfeld">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+        </svg>
+        <span>github.com/theesfeld</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="blurb" aria-label="About">
+        <p>i mostly just build apps that i want to use myself, and i actually use them every day. figured i'd put them out there — if other people like them too, that's great. here's the links.</p>
+        <p>everything here is free for eternity. no subscriptions, no ads, no tracking, none of that. if you get some mileage out of them and feel like buying me a coffee, go for it.</p>
+      </section>
+
+      <ul class="apps" role="list">
+        <li class="app-card">
+          <div class="app-icon">
+            <img src="assets/icons/scalk-light.png" alt="scalk app icon" width="72" height="72" fetchpriority="high">
+          </div>
+          <div class="app-body">
+            <h2>scalk <span class="app-sub">for iOS &amp; iPadOS</span></h2>
+            <p class="app-desc">operator-first prefix &amp; algebraic calculator — type <code>* 5 6</code> or <code>f(x) = x^2</code>, exact fractions, unit conversions, symbolic math, plots, and dynamic island.</p>
+            <div class="badges">
+              <a class="badge" href="https://github.com/theesfeld/scalk-ios" aria-label="Source on GitHub — scalk">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                </svg>
+                <span class="badge-text">
+                  <span class="badge-kicker">Source on</span>
+                  <span class="badge-title">GitHub</span>
+                </span>
+              </a>
+
+              <!-- When live on the App Store, swap this <span> for:
+                   <a class="badge" href="https://apps.apple.com/app/idYOUR_SCALK_ID" aria-label="Download on the App Store — scalk">
+                   and change "Coming soon on the" to "Download on the". -->
+              <span class="badge badge-soon">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83ZM15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3Z"/>
+                </svg>
+                <span class="badge-text">
+                  <span class="visually-hidden">scalk: </span>
+                  <span class="badge-kicker">Coming soon on the</span>
+                  <span class="badge-title">App Store</span>
+                </span>
+              </span>
+            </div>
+          </div>
+        </li>
+
+        <li class="app-card">
+          <picture class="app-icon">
+            <source srcset="assets/icons/scratchbuf-dark.png" media="(prefers-color-scheme: dark)">
+            <img src="assets/icons/scratchbuf-light.png" alt="scratchbuf app icon" width="72" height="72" fetchpriority="high">
+          </picture>
+          <div class="app-body">
+            <h2>*scratch* <span class="app-sub">scratchbuf for iOS &amp; iPadOS</span></h2>
+            <p class="app-desc">persistent emacs-style scratch buffer — one note, no folders or tabs, inline <code>=</code> math, markdown, optional org-mode folding, and clean plain-text paste.</p>
+            <div class="badges">
+              <a class="badge" href="https://github.com/theesfeld/scratchbuf-ios" aria-label="Source on GitHub — scratchbuf">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                </svg>
+                <span class="badge-text">
+                  <span class="badge-kicker">Source on</span>
+                  <span class="badge-title">GitHub</span>
+                </span>
+              </a>
+
+              <!-- When live on the App Store, swap this <span> for:
+                   <a class="badge" href="https://apps.apple.com/app/idYOUR_SCRATCHBUF_ID" aria-label="Download on the App Store — scratchbuf">
+                   and change "Coming soon on the" to "Download on the". -->
+              <span class="badge badge-soon">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83ZM15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3Z"/>
+                </svg>
+                <span class="badge-text">
+                  <span class="visually-hidden">scratchbuf: </span>
+                  <span class="badge-kicker">Coming soon on the</span>
+                  <span class="badge-title">App Store</span>
+                </span>
+              </span>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <section class="support" aria-label="Support">
+        <div class="support-row">
+          <a class="btn-coffee" href="https://buymeacoffee.com/theesfeld">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+              <line x1="6" y1="2" x2="6" y2="4"/>
+              <line x1="10" y1="2" x2="10" y2="4"/>
+              <line x1="14" y1="2" x2="14" y2="4"/>
+            </svg>
+            <span>Buy me a coffee</span>
+          </a>
+
+          <a class="btn-sponsor" href="https://github.com/sponsors/theesfeld">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z"/>
+            </svg>
+            <span>GitHub Sponsors</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 TJ Theesfeld</span>
+      <a href="https://github.com/the-shop/mitnc">MITNC-1.0</a>
+      <a href="https://github.com/theesfeld/scalk-ios/blob/main/PRIVACY.md">scalk privacy</a>
+      <a href="https://github.com/theesfeld/scratchbuf-ios/blob/main/PRIVACY.md">*scratch* privacy</a>
+    </footer>
+  </div>
+</body>
 </html>
