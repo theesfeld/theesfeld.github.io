@@ -6,7 +6,7 @@
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-theesfeld-FFDD00?logo=buymeacoffee&logoColor=111111)](https://buymeacoffee.com/theesfeld)
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-theesfeld-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/theesfeld)
 
-just a plain HTML + CSS landing page for [theesfeld.net](https://theesfeld.net) linking out to the apps i make ([`scalk`](https://github.com/theesfeld/scalk-ios) and [`*scratch*`](https://github.com/theesfeld/scratchbuf-ios)), with self-hosted `Intel One Mono`, automatic light/dark mode, zero frameworks, and zero JavaScript.
+just a plain HTML + CSS landing page for [theesfeld.net](https://theesfeld.net) linking out to the apps i make ([`scalk`](https://github.com/theesfeld/scalk-ios), [`*scratch*` for iOS & iPadOS](https://github.com/theesfeld/scratchbuf-ios), and [`*scratch*` for Linux](https://github.com/theesfeld/scratchbuf-linux)), with self-hosted `Intel One Mono`, automatic light/dark mode, zero frameworks, and zero JavaScript.
 
 once `scalk` and `*scratch*` are live on the App Store, swap the two commented `<span>` badges in [`index.html`](index.html) to `<a>` links with their App Store URLs.
 

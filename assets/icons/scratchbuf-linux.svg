@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: LicenseRef-MITNC-1.0 -->
+<!-- Copyright (c) 2026 TJ Theesfeld <william@theesfeld.net> -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Scratchbuf icon">
+  <defs>
+    <linearGradient id="bg-slate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#222434"/>
+      <stop offset="28%" stop-color="#1A1B26"/>
+      <stop offset="100%" stop-color="#151620"/>
+    </linearGradient>
+    <linearGradient id="specular-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="78%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glyph-grad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#7AA2F7"/>
+      <stop offset="52%" stop-color="#A8B8E0"/>
+      <stop offset="100%" stop-color="#E0AF68"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp dark slate squircle canvas (r=28) -->
+  <rect x="4" y="4" width="120" height="120" rx="28" ry="28" fill="url(#bg-slate)"/>
+
+  <!-- Subtle outer rim -->
+  <rect x="4.5" y="4.5" width="119" height="119" rx="27.5" ry="27.5" fill="none" stroke="#2F344D" stroke-width="1"/>
+
+  <!-- Subtle top specular hairline -->
+  <path d="M 32 5.25 H 96" fill="none" stroke="url(#specular-top)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Bespoke geometric Emacs ;; glyph -->
+  <g fill="url(#glyph-grad)">
+    <!-- First semicolon -->
+    <circle cx="47" cy="45" r="9.5"/>
+    <path d="M 47 67.5 C 52.25 67.5 56.5 71.75 56.5 77 C 56.5 85.4 51.6 93.4 42.4 98.2 C 40.3 99.3 37.8 98.3 37.1 96.1 C 36.5 94.1 37.5 91.9 39.4 90.9 C 43.2 88.9 45.6 86.2 46.6 83.2 C 41.5 82.9 37.5 78.7 37.5 73.5 C 37.5 70.1 41.8 67.5 47 67.5 Z"/>
+    <!-- Second semicolon -->
+    <circle cx="83" cy="45" r="9.5"/>
+    <path d="M 83 67.5 C 88.25 67.5 92.5 71.75 92.5 77 C 92.5 85.4 87.6 93.4 78.4 98.2 C 76.3 99.3 73.8 98.3 73.1 96.1 C 72.5 94.1 73.5 91.9 75.4 90.9 C 79.2 88.9 81.6 86.2 82.6 83.2 C 77.5 82.9 73.5 78.7 73.5 73.5 C 73.5 70.1 77.8 67.5 83 67.5 Z"/>
+  </g>
+</svg>
